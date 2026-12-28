@@ -78,6 +78,15 @@ body.plegado{--sheet:168px}
 .acciones{display:grid;gap:8px;margin-top:8px}
 .acciones.peq{grid-template-columns:1fr 1fr}
 
+/* Móvil: toda la hoja hace scroll, con el buscador fijo arriba */
+@media (max-width:899px){
+  :root{--sheet:46vh}
+  .panel{overflow-y:auto;overscroll-behavior:contain}
+  .tirador,.cabeza{position:sticky;background:var(--panel);z-index:1}
+  .tirador{top:0}.cabeza{top:19px}
+  .lista{overflow:visible;flex:none}
+}
+
 /* Ordenador: panel lateral */
 @media (min-width:900px){
   .panel{top:0;bottom:0;left:auto;right:0;width:400px;height:auto;border-radius:0;border-top:0;border-left:1px solid var(--borde);padding-top:12px}
