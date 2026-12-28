@@ -185,7 +185,7 @@ function marcaFav() {
 }
 
 // ---------- Eventos ----------
-$('lista').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (!b) return; document.body.classList.remove('abierto'); abre(b.dataset.id); });
+$('lista').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (!b) return; hoja(false); abre(b.dataset.id); });
 $('cerrar').addEventListener('click', cierra);
 addEventListener('keydown', e => { if (e.key === 'Escape' && abierto) cierra(); });
 $('buscar').addEventListener('input', e => { texto = e.target.value; pinta(); });
@@ -207,10 +207,16 @@ $('azar').addEventListener('click', () => {
   const l = visibles(); if (!l.length) return;
   abre(l[Math.floor(Math.random() * l.length)].id);
 });
-$('tirador').addEventListener('click', () => document.body.classList.toggle('abierto'));
-$('cuenta').addEventListener('click', () => document.body.classList.add('abierto'));
-$('buscar').addEventListener('focus', () => document.body.classList.add('abierto'));
-map.on('dragstart', () => document.body.classList.remove('abierto'));
+// Abre o pliega la lista en el móvil, con el texto del botón a juego
+function hoja(abrir) {
+  document.body.classList.toggle('abierto', abrir);
+  $('tirador').setAttribute('aria-expanded', abrir);
+  $('tir-txt').textContent = abrir ? '－ Ocultar la lista' : '＋ Ver todos los casos y filtros';
+}
+$('tirador').addEventListener('click', () => hoja(!document.body.classList.contains('abierto')));
+$('cuenta').addEventListener('click', () => hoja(true));
+$('buscar').addEventListener('focus', () => hoja(true));
+map.on('dragstart', () => hoja(false));
 $('f-fav').addEventListener('click', () => {
   if (!abierto) return;
   favs = favs.includes(abierto.id) ? favs.filter(x => x !== abierto.id) : [...favs, abierto.id];
