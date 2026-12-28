@@ -68,7 +68,7 @@ map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-ri
 
 function pad(conFicha = false) {
   if (innerWidth >= 900) return { top: 120, bottom: 40, left: 40, right: conFicha ? 860 : 440 };
-  return { top: 120, bottom: innerHeight * (conFicha ? .62 : .5), left: 24, right: 24 };
+  return { top: 110, bottom: innerHeight * (conFicha ? .62 : .47), left: 6, right: 6 };
 }
 
 // ---------- Datos ----------
@@ -220,6 +220,7 @@ fetch('data/casos.json', { cache: 'no-cache' })
     casos = d.filter(publicado).sort((a, b) => (b.publica || '').localeCompare(a.publica || ''));
     pinta();
     const arranca = () => {
+      map.fitBounds(ZONAS.espana.bounds, { padding: pad(), duration: 0 });
       capas();
       const id = location.hash.slice(1);
       if (id) abre(id);
