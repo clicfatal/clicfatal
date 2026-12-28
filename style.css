@@ -36,7 +36,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 /* Panel / hoja inferior */
 .panel{position:fixed;left:0;right:0;bottom:0;z-index:6;height:var(--sheet);background:var(--panel);border-top:1px solid var(--borde);
   border-radius:18px 18px 0 0;display:flex;flex-direction:column;transition:height .3s;padding-bottom:env(safe-area-inset-bottom)}
-body.plegado{--sheet:168px}
 .tirador{border:0;background:none;padding:10px 0 4px;cursor:pointer;width:100%}
 .tirador span{display:block;width:44px;height:5px;border-radius:9px;background:#4a3439;margin:auto}
 .cabeza{padding:0 14px 8px}
@@ -80,7 +79,13 @@ body.plegado{--sheet:168px}
 
 /* Móvil: toda la hoja hace scroll, con el buscador fijo arriba */
 @media (max-width:899px){
-  :root{--sheet:46vh}
+  :root{--sheet:118px}
+  body.abierto{--sheet:78vh}
+  .brand img{width:34px;height:34px}.brand b{font-size:24px}.brand small{font-size:12px}
+  .zones button{min-height:32px;padding:4px 12px;font-size:13px}
+  .fab{padding:10px 14px;font-size:14px}
+  body:not(.abierto) .filtros,body:not(.abierto) .lista,body:not(.abierto) .pide{display:none}
+  .cuenta{margin-bottom:6px}
   .panel{overflow-y:auto;overscroll-behavior:contain}
   .tirador,.cabeza{position:sticky;background:var(--panel);z-index:1}
   .tirador{top:0}.cabeza{top:19px}
@@ -94,5 +99,4 @@ body.plegado{--sheet:168px}
   .top{right:400px;background:linear-gradient(var(--negro) 30%,transparent)}
   .fab{right:416px;bottom:24px}
   .ficha{left:auto;right:412px;bottom:20px;width:420px;border-radius:18px;border:1px solid var(--borde);border-top:2px solid var(--rojo)}
-  body.plegado{--sheet:56vh}
 }

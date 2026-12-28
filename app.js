@@ -68,7 +68,7 @@ map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-ri
 
 function pad(conFicha = false) {
   if (innerWidth >= 900) return { top: 120, bottom: 40, left: 40, right: conFicha ? 860 : 440 };
-  return { top: 110, bottom: innerHeight * (conFicha ? .62 : .47), left: 6, right: 6 };
+  return { top: 100, bottom: conFicha ? innerHeight * .55 : 140, left: 8, right: 8 };
 }
 
 // ---------- Datos ----------
@@ -111,7 +111,7 @@ function pinta() {
 }
 
 function capas() {
-  map.addSource('casos', { type: 'geojson', data: geo(visibles()), cluster: true, clusterRadius: 40, clusterMaxZoom: 11 });
+  map.addSource('casos', { type: 'geojson', data: geo(visibles()), cluster: true, clusterRadius: innerWidth < 900 ? 30 : 40, clusterMaxZoom: 11 });
   map.addLayer({ id: 'grupo-brillo', type: 'circle', source: 'casos', filter: ['has', 'point_count'],
     paint: { 'circle-color': ROJO, 'circle-radius': ['step', ['get', 'point_count'], 26, 5, 32, 10, 40], 'circle-blur': 1, 'circle-opacity': .7 } });
   map.addLayer({ id: 'grupo', type: 'circle', source: 'casos', filter: ['has', 'point_count'],
@@ -148,6 +148,13 @@ function capas() {
   }
 }
 
+// Mueve el mapa a una zona. Si la pantalla es pequeña y el hueco no basta, quita el margen.
+function irA(z, duration = 1600) {
+  const b = ZONAS[z].bounds;
+  const cam = map.cameraForBounds(b, { padding: pad() }) || map.cameraForBounds(b, { padding: 10 });
+  if (cam) map.flyTo({ ...cam, duration, essential: true });
+}
+
 // ---------- Ficha de un caso ----------
 function abre(id, volar = true) {
   const c = casos.find(x => x.id === id);
@@ -168,6 +175,7 @@ function abre(id, volar = true) {
   if (volar) map.flyTo({ center: [c.lng, c.lat], zoom: Math.max(map.getZoom(), 12), padding: pad(true), speed: 1.6 });
 }
 function cierra() {
+  if (!abierto) return;
   $('ficha').hidden = true; abierto = null;
   history.replaceState(null, '', location.pathname);
 }
@@ -177,7 +185,7 @@ function marcaFav() {
 }
 
 // ---------- Eventos ----------
-$('lista').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) abre(b.dataset.id); });
+$('lista').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (!b) return; document.body.classList.remove('abierto'); abre(b.dataset.id); });
 $('cerrar').addEventListener('click', cierra);
 addEventListener('keydown', e => { if (e.key === 'Escape' && abierto) cierra(); });
 $('buscar').addEventListener('input', e => { texto = e.target.value; pinta(); });
@@ -191,14 +199,18 @@ document.querySelector('.zones').addEventListener('click', e => {
   const b = e.target.closest('button[data-zona]'); if (!b) return;
   zona = b.dataset.zona;
   for (const x of b.parentNode.children) x.classList.toggle('on', x === b);
-  map.fitBounds(ZONAS[zona].bounds, { padding: pad(), duration: 1600 });
+  cierra();
+  irA(zona);
   pinta();
 });
 $('azar').addEventListener('click', () => {
   const l = visibles(); if (!l.length) return;
   abre(l[Math.floor(Math.random() * l.length)].id);
 });
-$('tirador').addEventListener('click', () => document.body.classList.toggle('plegado'));
+$('tirador').addEventListener('click', () => document.body.classList.toggle('abierto'));
+$('cuenta').addEventListener('click', () => document.body.classList.add('abierto'));
+$('buscar').addEventListener('focus', () => document.body.classList.add('abierto'));
+map.on('dragstart', () => document.body.classList.remove('abierto'));
 $('f-fav').addEventListener('click', () => {
   if (!abierto) return;
   favs = favs.includes(abierto.id) ? favs.filter(x => x !== abierto.id) : [...favs, abierto.id];
@@ -220,7 +232,7 @@ fetch('data/casos.json', { cache: 'no-cache' })
     casos = d.filter(publicado).sort((a, b) => (b.publica || '').localeCompare(a.publica || ''));
     pinta();
     const arranca = () => {
-      map.fitBounds(ZONAS.espana.bounds, { padding: pad(), duration: 0 });
+      irA('espana', 0);
       capas();
       const id = location.hash.slice(1);
       if (id) abre(id);
