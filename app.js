@@ -211,7 +211,8 @@ $('azar').addEventListener('click', () => {
 function hoja(abrir) {
   document.body.classList.toggle('abierto', abrir);
   $('tirador').setAttribute('aria-expanded', abrir);
-  $('tir-txt').textContent = abrir ? '－ Ocultar la lista' : '＋ Ver todos los casos y filtros';
+  $('tirador').textContent = abrir ? '−' : '+';
+  $('tirador').setAttribute('aria-label', abrir ? 'Ocultar la lista' : 'Ver la lista de casos');
 }
 $('tirador').addEventListener('click', () => hoja(!document.body.classList.contains('abierto')));
 $('cuenta').addEventListener('click', () => hoja(true));

@@ -36,9 +36,8 @@
 <button id="azar" class="fab" aria-label="Ver un caso al azar">🎲 Caso al azar</button>
 
 <section id="panel" class="panel" aria-label="Lista de casos">
-  <button id="tirador" class="tirador" aria-expanded="false"><span class="raya"></span><span id="tir-txt" class="tir-txt">＋ Ver todos los casos y filtros</span></button>
-  <div class="cabeza">
-    <p id="cuenta" class="cuenta" role="button" tabindex="0">Cargando casos…</p>
+    <div class="cabeza">
+    <div class="fila"><p id="cuenta" class="cuenta">Cargando casos…</p><button id="tirador" class="mas" aria-expanded="false" aria-label="Ver la lista de casos">+</button></div>
     <input id="buscar" type="search" placeholder="Busca tu pueblo, ciudad o caso" autocomplete="off" enterkeyhint="search">
     <div id="filtros" class="filtros" role="group" aria-label="Filtrar por tipo">
       <button data-f="todos" class="on">Todos</button>
