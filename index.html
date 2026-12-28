@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El mapa del crimen · Clic Fatal</title>
+<meta name="description" content="Todos los casos reales de Clic Fatal en un mapa: crímenes, desapariciones y misterios de España, pueblo a pueblo. Busca el tuyo y mira el vídeo.">
+<meta name="theme-color" content="#0b0709">
+<meta property="og:title" content="El mapa del crimen · Clic Fatal">
+<meta property="og:description" content="Crímenes y misterios reales de España, pueblo a pueblo. ¿Hay alguno en el tuyo?">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<div id="map" aria-label="Mapa de casos"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Clic Fatal, inicio">
+    <img src="img/logo.png" alt="" width="40" height="40">
+    <span><b>CLIC FATAL</b><small>El mapa del crimen</small></span>
+  </a>
+  <nav class="zones" aria-label="Zonas">
+    <button data-zona="espana" class="on">España</button>
+    <button data-zona="america">Latinoamérica</button>
+    <button data-zona="mundo">Mundo</button>
+  </nav>
+</header>
+
+<button id="azar" class="fab" aria-label="Ver un caso al azar">🎲 Caso al azar</button>
+
+<section id="panel" class="panel" aria-label="Lista de casos">
+  <button id="tirador" class="tirador" aria-label="Abrir o cerrar la lista"><span></span></button>
+  <div class="cabeza">
+    <p id="cuenta" class="cuenta">Cargando casos…</p>
+    <input id="buscar" type="search" placeholder="Busca tu pueblo, ciudad o caso" autocomplete="off" enterkeyhint="search">
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar por tipo">
+      <button data-f="todos" class="on">Todos</button>
+      <button data-f="sin_resolver">Sin resolver</button>
+      <button data-f="asesinato">Asesinatos</button>
+      <button data-f="desaparecido">Desaparecidos</button>
+      <button data-f="paranormal">Paranormal</button>
+      <button data-f="favoritos">★ Guardados</button>
+    </div>
+  </div>
+  <ol id="lista" class="lista"></ol>
+  <div class="pide">
+    <p><b>¿No está el caso de tu pueblo?</b> Pídenoslo y puede ser el próximo vídeo.</p>
+    <a class="btn rojo" href="https://www.instagram.com/clicfatal.oficial/" target="_blank" rel="noopener">Pide tu caso en Instagram</a>
+    <p class="redes"><a href="https://www.youtube.com/@clicfatal.oficial" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/clicfatal.oficial/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@clicfatal.oficial" target="_blank" rel="noopener">TikTok</a></p>
+  </div>
+</section>
+
+<div id="ficha" class="ficha" role="dialog" aria-modal="false" aria-labelledby="f-gancho" hidden>
+  <button id="cerrar" class="cerrar" aria-label="Cerrar">✕</button>
+  <a id="f-mini" class="mini" target="_blank" rel="noopener"><img id="f-img" alt=""><span class="play">▶</span></a>
+  <p id="f-meta" class="meta"></p>
+  <h2 id="f-gancho"></h2>
+  <p id="f-caso" class="caso"></p>
+  <div id="f-chips" class="chips"></div>
+  <div class="acciones">
+    <a id="f-short" class="btn rojo" target="_blank" rel="noopener">▶ Ver el short</a>
+    <a id="f-largo" class="btn" target="_blank" rel="noopener">Ver el caso a fondo</a>
+  </div>
+  <div class="acciones peq">
+    <button id="f-fav" class="btn">☆ Guardar</button>
+    <button id="f-compartir" class="btn">Compartir</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

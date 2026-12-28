@@ -1,0 +1,37 @@
+name: Actualizar el mapa
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # cada hora
+  workflow_dispatch: {}   # botón para lanzarlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-mapa
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Buscar vídeos nuevos en YouTube
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: node scripts/actualizar.mjs
+      - name: Guardar cambios
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "Clic Fatal (automático)"
+            git config user.email "actions@users.noreply.github.com"
+            git add data
+            git commit -m "Mapa: casos nuevos de YouTube"
+            git push
+          else
+            echo "Sin cambios"
+          fi
