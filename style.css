@@ -85,6 +85,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   .brand img{width:34px;height:34px}.brand b{font-size:24px}.brand small{font-size:12px}
   .zones button{min-height:32px;padding:4px 12px;font-size:13px}
   .fab{padding:10px 14px;font-size:14px}
+  body.abierto .fab{display:none}
   body:not(.abierto) .filtros,body:not(.abierto) .lista,body:not(.abierto) .pide{display:none}
   .cuenta{margin-bottom:6px}
   .panel{overflow-y:auto;overscroll-behavior:contain}
