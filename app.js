@@ -66,9 +66,9 @@ const map = new maplibregl.Map({
 map.touchZoomRotate.disableRotation();
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
-function pad() {
-  const ancho = innerWidth >= 900;
-  return ancho ? { top: 120, bottom: 40, left: 40, right: 440 } : { top: 120, bottom: innerHeight * .5, left: 24, right: 24 };
+function pad(conFicha = false) {
+  if (innerWidth >= 900) return { top: 120, bottom: 40, left: 40, right: conFicha ? 860 : 440 };
+  return { top: 120, bottom: innerHeight * (conFicha ? .62 : .5), left: 24, right: 24 };
 }
 
 // ---------- Datos ----------
@@ -111,7 +111,7 @@ function pinta() {
 }
 
 function capas() {
-  map.addSource('casos', { type: 'geojson', data: geo(visibles()), cluster: true, clusterRadius: 42, clusterMaxZoom: 9 });
+  map.addSource('casos', { type: 'geojson', data: geo(visibles()), cluster: true, clusterRadius: 40, clusterMaxZoom: 11 });
   map.addLayer({ id: 'grupo-brillo', type: 'circle', source: 'casos', filter: ['has', 'point_count'],
     paint: { 'circle-color': ROJO, 'circle-radius': ['step', ['get', 'point_count'], 26, 5, 32, 10, 40], 'circle-blur': 1, 'circle-opacity': .7 } });
   map.addLayer({ id: 'grupo', type: 'circle', source: 'casos', filter: ['has', 'point_count'],
@@ -141,7 +141,7 @@ function capas() {
     const z = await map.getSource('casos').getClusterExpansionZoom(f.properties.cluster_id);
     map.easeTo({ center: f.geometry.coordinates, zoom: z + .3, padding: pad() });
   });
-  map.on('click', 'caso', e => abre(e.features[0].properties.id, false));
+  map.on('click', 'caso', e => abre(e.features[0].properties.id));
   for (const l of ['grupo', 'caso']) {
     map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer');
     map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
@@ -165,7 +165,7 @@ function abre(id, volar = true) {
   marcaFav();
   $('ficha').hidden = false;
   if (location.hash !== '#' + c.id) history.replaceState(null, '', '#' + c.id);
-  if (volar) map.flyTo({ center: [c.lng, c.lat], zoom: Math.max(map.getZoom(), 9), padding: pad(), speed: 1.4 });
+  if (volar) map.flyTo({ center: [c.lng, c.lat], zoom: Math.max(map.getZoom(), 12), padding: pad(true), speed: 1.6 });
 }
 function cierra() {
   $('ficha').hidden = true; abierto = null;

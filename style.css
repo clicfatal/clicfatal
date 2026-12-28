@@ -7,6 +7,7 @@
 html,body{margin:0;height:100%;background:var(--negro);color:var(--tinta);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 button,input{font:inherit;color:inherit}
 a{color:inherit}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #map{position:fixed;inset:0}
